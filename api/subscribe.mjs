@@ -36,7 +36,21 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(contact),
     });
-    if (r.ok) return res.status(200).json({ ok: true });
+    if (r.ok) {
+      // New contact: start the welcome automation (trigger event "newsletter.signup").
+      // A man who signs up twice is already on the list and does not get the sequence again.
+      const ev = await fetch('https://api.resend.com/events/send', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': `newsletter-signup/${email}`,
+        },
+        body: JSON.stringify({ event: 'newsletter.signup', email, payload: { source: 'breakdown' } }),
+      });
+      if (!ev.ok) console.error('subscribe: event error', ev.status, await ev.text());
+      return res.status(200).json({ ok: true });
+    }
 
     const detail = await r.text();
     // Already on the list: treat it as a success, don't reveal who is subscribed.
