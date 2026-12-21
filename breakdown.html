@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The nice guy breakdown · Masculine Path</title>
+<meta name="description" content="Why the nice guy loses, and what to do instead. Get the nice guy breakdown from Dragoș, free, in your inbox.">
+<meta name="theme-color" content="#100f0d">
+<link rel="canonical" href="https://masculinepath.men/breakdown">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Masculine Path">
+<meta property="og:url" content="https://masculinepath.men/breakdown">
+<meta property="og:title" content="The nice guy breakdown">
+<meta property="og:description" content="Why the nice guy loses, and what to do instead. Free, from Dragoș.">
+<meta property="og:image" content="https://masculinepath.men/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261202">
+<style>
+  .signup { display: flex; flex-direction: column; gap: 0.75rem; max-width: 26rem; margin: 2.5rem auto 0; }
+  .signup input[type="email"] {
+    font: inherit; font-size: 1.05rem; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 0; padding: 0.95rem 1.4rem; width: 100%;
+  }
+  .signup input[type="email"]::placeholder { color: var(--muted); }
+  .signup input[type="email"]:focus { outline: none; border-color: var(--accent); }
+  .signup .btn { width: 100%; border: 0; cursor: pointer; font: inherit; }
+  .signup .btn[disabled] { opacity: 0.6; cursor: default; }
+  a.wordmark { text-decoration: none; color: inherit; }
+  .signup__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .signup__fine { color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin-top: 0.25rem; }
+  .signup__fine a { color: var(--text-soft); }
+  .signup__msg { min-height: 1.5em; font-size: 0.95rem; color: var(--text-soft); }
+  .signup__msg.is-error { color: #d9826b; }
+  .done { display: none; max-width: 30rem; margin: 2.5rem auto 0; }
+  .done h2 { font-family: var(--display); font-size: 2rem; font-weight: 600; }
+  .done p { color: var(--text-soft); margin-top: 0.75rem; }
+  .is-done .signup { display: none; }
+  .is-done .done { display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="main">
+  <header class="hero">
+    <div class="hero__plate" aria-hidden="true"></div>
+    <div class="hero__inner" id="box">
+      <a class="wordmark" href="/">Masculine Path</a>
+      <h1 class="hero__title">The nice guy breakdown</h1>
+      <p class="hero__sub">Why being nice keeps you overlooked, and what to do instead. Free, in your inbox in a minute.</p>
+
+      <form class="signup" id="signup" novalidate>
+        <label class="skip" for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+        <div class="signup__hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn" type="submit">Send me the breakdown</button>
+        <p class="signup__msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="signup__fine">You'll also be added to my newsletter. You can unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+      </form>
+
+      <div class="done">
+        <h2>Check your inbox.</h2>
+        <p>The breakdown is on its way. If it's not there in a few minutes, look in spam or promotions.</p>
+      </div>
+    </div>
+    <span class="hero__mark" aria-hidden="true"></span>
+  </header>
+</main>
+
+<script>
+  (function () {
+    var form = document.getElementById('signup');
+    var msg = document.getElementById('msg');
+    var btn = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        msg.textContent = 'Please enter a valid email address.';
+        msg.className = 'signup__msg is-error';
+        return;
+      }
+      btn.disabled = true; msg.textContent = ''; msg.className = 'signup__msg';
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, website: form.website.value })
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (data) {
+          if (data.ok) { document.getElementById('box').classList.add('is-done'); return; }
+          throw new Error(data.error || 'Something went wrong. Please try again.');
+        })
+        .catch(function (err) {
+          msg.textContent = err.message || 'Something went wrong. Please try again.';
+          msg.className = 'signup__msg is-error';
+          btn.disabled = false;
+        });
+    });
+  })();
+</script>
+</body>
+</html>
