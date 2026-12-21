@@ -13,6 +13,9 @@ a push to `main` goes to production, any other branch gets a preview.
   (button, Instagram line, Cal.com calendar), then the footer. "Book your free call" appears 3 times
 - `style.css` · brand palette and type (Cormorant Garamond + Satoshi), mobile first
 - `script.js` · booking link wiring, the optional Cal.com inline embed, quiet scroll reveals
+- `breakdown.html` · masculinepath.men/breakdown: email signup for the nice guy breakdown, which also adds the man to the newsletter
+- `api/subscribe.mjs` · the Vercel function behind that form: adds the email as a contact in Masculine Path's Resend account. Reads the key from the Vercel environment variable `resend_api_key` (or `RESEND_API_KEY`); it must be a Full access key
+- `vercel.json` · clean URLs, so /breakdown and /privacy work without .html
 - `favicon.svg` · the single copper stroke
 - `og.png` · 1200x630 social preview image
 
