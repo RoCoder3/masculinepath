@@ -1,7 +1,7 @@
 // POST /api/subscribe  { email, website }
 // Adds the email to the Masculine Path contacts in Resend. Resend's automation
 // sends the welcome email (with the nice guy breakdown) and the 5-day sequence.
-// Needs RESEND_API_KEY (or resend_api_key) in Vercel; RESEND_SEGMENT_ID is optional.
+// Needs RESEND_API_KEY (Full access) in Vercel; RESEND_SEGMENT_ID is optional.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
   }
 
-  const key = process.env.RESEND_API_KEY || process.env.resend_api_key;
+  const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error('subscribe: RESEND_API_KEY is not set');
     return res.status(500).json({ ok: false, error: 'Something went wrong. Please try again later.' });
