@@ -11,7 +11,7 @@ a push to `main` goes to production, any other branch gets a preview.
 - `index.html` · the page, in this order: hero, what I help with, who I am, how it starts
   (the discovery call, 3 steps), who it's for, what we work on (3 areas: mindset, understanding women, masculinity), FAQ (8 questions), and the closing CTA
   (button, Instagram line, Cal.com calendar), then the footer. "Book your free call" appears 3 times
-- `style.css` · brand palette and type (Cormorant Garamond + Satoshi), mobile first
+- `style.css` · Dark Stone look: black, stone, Archivo (self-hosted in `fonts/`), mobile first
 - `script.js` · booking link wiring, the optional Cal.com inline embed, quiet scroll reveals
 - `favicon.svg` · the single copper stroke
 - `og.png` · 1200x630 social preview image

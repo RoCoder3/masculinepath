@@ -54,7 +54,7 @@ const INSTAGRAM_DM_URL = "https://ig.me/m/dragosmasculinity";
       });
       window.Cal.ns["call-with-dragos"]("ui", {
         theme: "dark",
-        cssVarsPerTheme: { dark: { "cal-brand": "#b87333" } },
+        cssVarsPerTheme: { dark: { "cal-brand": "#d2d2d0" } },
         hideEventTypeDetails: false,
         layout: "month_view"
       });
