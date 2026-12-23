@@ -8,11 +8,17 @@ a push to `main` goes to production, any other branch gets a preview.
 
 ## Files
 
-- `index.html` · the page, in this order: hero, what I help with, who I am, how it starts
-  (the discovery call, 3 steps), who it's for, what we work on (3 areas: mindset, understanding women, masculinity), FAQ (8 questions), and the closing CTA
-  (button, Instagram line, Cal.com calendar), then the footer. "Book your free call" appears 3 times
-- `style.css` · Dark Stone look: black, stone, Archivo (self-hosted in `fonts/`), mobile first
-- `script.js` · booking link wiring, the optional Cal.com inline embed, quiet scroll reveals
+- `index.html` · the page, in this order: hero, the pain, who I am, how it starts (the discovery
+  call, 3 steps), is this you (a list he can tap; nothing is saved or sent), what we work on
+  (3 areas), why it goes deeper, FAQ, and the closing CTA with the Cal.com calendar, then the footer
+- `style.css` · Dark Stone look: black, stone, Archivo (self-hosted in `fonts/`). Thin and narrow
+  letters are the nice guy, heavy and wide letters are the man he becomes. The block marked `FIT` at
+  the end holds the measured size of each title line, so all lines of a title have the same length.
+  After a change to a title's text, measure again with `build.sh` in Dragos's project folder
+  (`research/2026-12-23_branding/website-proposal/`)
+- `script.js` · booking link, the Cal.com inline embed, the bar with the button, the list he can
+  tap, and the motion on scroll
+- `privacy.html` and `privacy.css` · the privacy page, with its own style file
 - `favicon.svg` · the single copper stroke
 - `og.png` · 1200x630 social preview image
 
@@ -40,7 +46,8 @@ not in this repo. Change copy there first, then here.
 ## Accessibility and performance notes
 
 - Semantic landmarks, one `h1`, skip link, visible focus rings
-- Stone (`#7a7570`) is only used for decorative lines: it fails WCAG AA for body-size text on the
-  background, so small secondary copy uses `--text-soft` (`#b3aea7`) instead
-- `prefers-reduced-motion` turns off the reveals and button motion; content is visible without JS
-- Two font requests (Google Fonts, Fontshare), no images in the page body, grain is an inline SVG
+- Small secondary copy uses `--soft` (`#adadad`) on black
+- `prefers-reduced-motion` gives a complete, still page; content is visible without JS
+- Nothing is pinned: the page always moves with the scroll. A slow phone draws fewer moving lines
+  for each frame, so the scroll stays smooth
+- No request to another server until the calendar comes near (Cal.com)
