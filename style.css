@@ -29,6 +29,8 @@ a { color: inherit; text-underline-offset: 3px; }
 /* Type */
 .wordmark { font-weight: 850; font-stretch: 125%; letter-spacing: -.02em; line-height: 1; font-size: 1.125rem; }
 .hero__title, .h2 { font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.045em; text-wrap: balance; }
+/* Soft light around the large titles, only on black */
+.hero__title, .section:not(.section--final) .h2 { text-shadow: 0 0 .5em rgba(255, 255, 255, .26); }
 .h2 { font-size: clamp(1.6rem, 6.5vw, 3.5rem); line-height: 1; margin-bottom: clamp(2rem, 5vw, 3.5rem); max-width: 15em; }
 .h3, .area__title, .fit__head, .beat, .faq summary, .steps strong { font-weight: 780; font-stretch: 115%; letter-spacing: -.025em; line-height: 1.2; }
 .h3 { font-size: clamp(1.5rem, 5.6vw, 2.25rem); margin-bottom: 1.5rem; max-width: 20em; text-wrap: balance; }
