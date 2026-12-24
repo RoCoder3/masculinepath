@@ -24,7 +24,8 @@ a push to `main` goes to production, any other branch gets a preview.
 - `api/subscribe.mjs` · the Vercel function behind that form: adds the email to the General list in Masculine Path's Resend account and starts the
   welcome sequence. Reads the key from the Vercel environment variable `RESEND_API_KEY`; it must be a Full access key
 - `vercel.json` · clean URLs, so /breakdown and /privacy work without .html
-- `favicon.svg` · the single copper stroke
+- `404.html` · the page a man sees at an address that does not exist
+- `favicon.svg` · one stone stroke on black
 - `og.png` · 1200x630 social preview image
 
 ## The booking link lives in one place
@@ -38,7 +39,7 @@ const INLINE_EMBED = true;
 
 Every "Book your free call" button gets its link from `BOOKING_URL`. When it is a cal.com
 link and `INLINE_EMBED` is true, the Cal.com inline calendar loads under the final CTA (lazily,
-when that section comes near the viewport), using the same event, dark theme and the copper
+when that section comes near the viewport), using the same event, dark theme and the stone
 accent. Set `INLINE_EMBED` to `false` to keep the buttons only. If `BOOKING_URL` ever contains
 `REPLACE-ME`, the buttons fall back to the Instagram DM link and the embed stays hidden.
 
