@@ -189,6 +189,12 @@ p, li { text-wrap: pretty; }
   .you { margin-inline: 0; }
   .you__yes { padding-inline: var(--edge); }
   .you__no { padding-inline: var(--edge); }
+  /* the first screen already has space at its end: together they make one --space, like all other parts */
+  .hero + .section { padding-top: calc(var(--space) - clamp(3rem, 8vh, 6rem)); }
+  /* a thin line between the points, as in the questions, so each one reads as its own */
+  .you__no .list li { line-height: 1.5; padding: 1.1rem 0; }
+  .areas li li { padding: .9rem 0; }
+  .you__no .list li + li, .areas li li + li { margin-top: 0; border-top: 1px solid var(--line); }
 }
 @media (min-width: 700px) {
   .m { font: inherit; font-stretch: inherit; letter-spacing: inherit !important; word-spacing: inherit !important; text-shadow: inherit !important; animation: none !important; }
