@@ -1,7 +1,10 @@
 // POST /api/subscribe  { email, website }
-// Adds the email to the Masculine Path contacts in Resend. Resend's automation
-// sends the welcome email (with the nice guy breakdown) and the 5-day sequence.
-// Needs RESEND_API_KEY (Full access) in Vercel; RESEND_SEGMENT_ID is optional.
+// Adds the email to the "General" list in Masculine Path's Resend account, the list
+// the newsletter goes to. Then Resend's automation "MP welcome sequence" sends the
+// welcome email (with the nice guy breakdown) and 3 story emails, one a day.
+// Needs RESEND_API_KEY (Full access) in Vercel.
+
+const GENERAL_LIST = '1e4bcc1e-9208-4daf-8987-f127d97c3b82';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -27,8 +30,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Something went wrong. Please try again later.' });
   }
 
-  const contact = { email, unsubscribed: false };
-  if (process.env.RESEND_SEGMENT_ID) contact.segments = [{ id: process.env.RESEND_SEGMENT_ID }];
+  const contact = { email, unsubscribed: false, segments: [{ id: GENERAL_LIST }] };
 
   try {
     const r = await fetch('https://api.resend.com/contacts', {
