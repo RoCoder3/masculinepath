@@ -20,13 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=calm2">
+<link rel="preload" href="fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <style>
-  /* Title: thin = the nice guy, heavy = the breakdown. Measured, so both lines have the same length. */
-  .b1 { --s: 18.37cqi; --x: 75%; }
-  .b2 { --s: 13.96cqi; --x: 100%; }
-  .motion .hero .l.thin { animation: none; }
+  .hero .t { --t: min(10.8vw, 15.5svh, 8.75rem); }
   .wordmark a { text-decoration: none; }
   .signup, .done { width: 100%; max-width: 26rem; }
   .signup label { display: block; margin-bottom: .6rem; font-weight: 650; }
@@ -45,6 +43,7 @@
   .is-done .signup { display: none; }
   .is-done .done { display: block; }
   @media (min-width: 700px) {
+    .hero .t { --t: min(9.6vw, 15.5svh, 8.75rem); }
     .hero__foot { grid-template-columns: 1fr minmax(20rem, 26rem); align-items: start; }
     .hero__sub { margin-top: 0; }
   }
@@ -56,7 +55,7 @@
 <main id="main">
   <header class="hero" id="box">
     <p class="wordmark"><a href="/">Masculine Path</a></p>
-    <div class="fit"><h1 class="block"><span class="l b1 thin">The nice guy</span> <span class="l b2">breakdown</span></h1></div>
+    <h1 class="t"><span class="b">The nice guy</span> <span class="a">breakdown</span></h1>
     <div class="hero__foot">
       <p class="hero__sub">Why being nice keeps you overlooked, and what to do instead. Free, in your inbox in a minute.</p>
       <div>

@@ -11,13 +11,12 @@ a push to `main` goes to production, any other branch gets a preview.
 - `index.html` · the page, in this order: hero, the pain, who I am, how it starts (the discovery
   call, 3 steps), is this you (a list he can tap; nothing is saved or sent), what we work on
   (3 areas), why it goes deeper, FAQ, and the closing CTA with the Cal.com calendar, then the footer
-- `style.css` · Dark Stone look: black, stone, Archivo (self-hosted in `fonts/`). Thin and narrow
-  letters are the nice guy, heavy and wide letters are the man he becomes. The block marked `FIT` at
-  the end holds the measured size of each title line, so all lines of a title have the same length.
-  After a change to a title's text, measure again with `build.sh` in Dragos's project folder
-  (`research/2026-12-23_branding/website-proposal/`)
+- `style.css` · the look "White ink on black": black, stone and one pale blue pen. In a title, `.a` is
+  the strong voice (heavy Archivo capitals) and `.b` is the quiet one (Newsreader italic). `--t` is the
+  size of a title. The pen marks are inline SVG with the class `pen`; the handwriting is the font
+  La Belle Aurore until Dragoș's own handwriting replaces it. All fonts are self-hosted in `fonts/`
 - `script.js` · booking link, the Cal.com inline embed, the bar with the button, the list he can
-  tap, and the motion on scroll
+  tap, and the motion on scroll (the pen draws each mark once, and words light up)
 - `privacy.html` and `privacy.css` · the privacy page, with its own style file
 - `breakdown.html` · masculinepath.men/breakdown: email signup for the nice guy breakdown, which also adds the man to the newsletter.
   No page links to it on purpose: Dragoș sends the link by DM to men who comment "nice guy"
@@ -54,6 +53,5 @@ not in this repo. Change copy there first, then here.
 - Semantic landmarks, one `h1`, skip link, visible focus rings
 - Small secondary copy uses `--soft` (`#adadad`) on black
 - `prefers-reduced-motion` gives a complete, still page; content is visible without JS
-- Nothing is pinned: the page always moves with the scroll. A slow phone draws fewer moving lines
-  for each frame, so the scroll stays smooth
+- Nothing is pinned: the page always moves with the scroll
 - No request to another server until the calendar comes near (Cal.com)
