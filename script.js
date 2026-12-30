@@ -109,7 +109,7 @@ const INSTAGRAM_DM_URL = "https://ig.me/m/dragosmasculinity";
   if (!document.documentElement.classList.contains("motion")) return;
 
   /* ---------- The pen: each mark is drawn once, when it is well inside the screen ---------- */
-  const pens = $$(".pen:not(.tick)");
+  const pens = $$(".pen:not(.tick), .bone");
   const start = function (p) { p.classList.add("on"); };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(function (es) {

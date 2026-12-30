@@ -62,8 +62,15 @@ p, li { text-wrap: pretty; }
 .note3 { position: static; display: block; width: 100%; max-width: 22rem; margin-top: .6rem; }
 .note4 { left: calc(100% + .2em); top: .28em; width: 1.5em; }
 .note5 { display: none; left: calc(100% + .25em); top: .3em; width: 1.5em; stroke: var(--pen-dark); }
-.crack { left: 42.5%; top: -.14em; width: .53em; }
-.crack .gap { stroke: var(--bg); stroke-width: 11; }
+/* One sentence, one line, with air between */
+.line { display: block; }
+.line + .line { margin-top: .55em; }
+/* The word is broken in two: the same jagged cut on both halves, and the right half drops */
+.bone__l, .bone__r { display: block; }
+.bone__l { clip-path: polygon(-10% -20%, 40% -20%, 40% 14%, 32% 38%, 39% 56%, 31% 82%, 31% 120%, -10% 120%); }
+.bone__r { position: absolute; inset: 0; clip-path: polygon(110% -20%, 40% -20%, 40% 14%, 32% 38%, 39% 56%, 31% 82%, 31% 120%, 110% 120%); transform: translate(.1em, .07em) rotate(4deg); transform-origin: 35% 100%; }
+.motion .bone:not(.on) .bone__r { transform: none; }
+.motion .bone.on .bone__r { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1) .35s; }
 /* The pen draws when he reaches it */
 .motion .pen path { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
 .motion .pen.on path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .9s cubic-bezier(.5, 0, .2, 1) var(--d, 0s), opacity .01s var(--d, 0s); }
@@ -203,7 +210,6 @@ p, li { text-wrap: pretty; }
   .note2 { display: none; }
   .note4 { left: auto; right: -.9em; top: auto; bottom: .1em; width: 1.2em; }
   .given span + span { margin-top: .45em; } .given em { display: block; }
-  #bone-title .crack { stroke-width: 4; }
   .btn { width: 100%; }
   .bar .btn { width: auto; padding: .5rem .9rem; font-size: min(.9375rem, 3.9vw); }
   .bar .wordmark { font-size: min(1rem, 4.2vw); }
