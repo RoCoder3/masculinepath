@@ -22,6 +22,9 @@ a push to `main` goes to production, any other branch gets a preview.
   No page links to it on purpose: Dragoș sends the link by DM to men who comment "nice guy"
 - `api/subscribe.mjs` · the Vercel function behind that form: adds the email to the General list in Masculine Path's Resend account and starts the
   welcome sequence. Reads the key from the Vercel environment variable `RESEND_API_KEY`; it must be a Full access key
+- `one-call.html` · masculinepath.men/one-call: one 90-minute call about one problem, USD 90. The main page links to it under the price
+- `questions.html` · masculinepath.men/questions: the 9 questions he answers before that call. A draft stays in his browser until he sends it
+- `api/questions.mjs` · the Vercel function behind the questions: emails the answers to Dragoș through Resend and never logs them
 - `vercel.json` · clean URLs, so /breakdown and /privacy work without .html
 - `404.html` · the page a man sees at an address that does not exist
 - `favicon.svg` · one stone stroke on black
