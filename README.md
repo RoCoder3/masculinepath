@@ -10,7 +10,7 @@ a push to `main` goes to production, any other branch gets a preview.
 
 - `index.html` · the page, in this order: hero, the pain, who I am, how it starts (the discovery
   call, 3 steps), is this you (a list he can tap; nothing is saved or sent), what we work on
-  (3 areas), why it goes deeper, FAQ, and the closing CTA with the Cal.com calendar, then the footer
+  (3 areas), why it goes deeper, the offer (the 12 weeks, price, guarantee), FAQ, and the closing CTA with the Cal.com calendar, then the footer
 - `style.css` · the look "White ink on black": black, stone and one pale blue pen. In a title, `.a` is
   the strong voice (heavy Archivo capitals) and `.b` is the quiet one (Newsreader italic). `--t` is the
   size of a title. The pen marks are inline SVG with the class `pen`; the handwriting is the font

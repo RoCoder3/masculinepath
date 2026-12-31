@@ -46,6 +46,7 @@ p, li { text-wrap: pretty; }
 #call-title { --t: min(13.5vw, 5.25rem); }
 #for-title { --t: min(20vw, 7.75rem); }
 #work-title { --t: min(9.5vw, 6.875rem); }
+#offer-title { --t: min(14vw, 7rem); }
 #bone-title { --t: min(18vw, 6.5rem); }
 #faq-title { --t: min(12vw, 4.375rem); }
 #book-title { --t: min(12vw, 5.75rem); }
