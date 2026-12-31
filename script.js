@@ -179,3 +179,26 @@ const INSTAGRAM_DM_URL = "https://ig.me/m/dragosmasculinity";
   addEventListener('resize', ask);
   count();
 })();
+
+/* The last arrow: from the word "fit." to the top of the button, measured, so it is right at every width */
+(() => {
+  const svg = document.getElementById('fit-arrow');
+  if (!svg) return;
+  const book = svg.closest('.book');
+  const word = document.createRange();
+  word.selectNodeContents(book.querySelector('.a'));
+  const draw = () => {
+    const o = book.getBoundingClientRect(), w = word.getBoundingClientRect(), b = book.querySelector('.btn').getBoundingClientRect();
+    const x0 = w.right - o.left + 18, y0 = w.top + w.height * .5 - o.top;
+    const x1 = b.left + b.width / 2 - o.left, y1 = b.top - o.top - 10, dx = x1 - x0, dy = y1 - y0;
+    if (dx < 40 || dy < 20) return;
+    svg.setAttribute('width', o.width);
+    svg.setAttribute('height', Math.round(y1 + 10));
+    const [line, tip] = svg.children, p = (...n) => n.map((v) => v.toFixed(1)).join(' ');
+    line.setAttribute('d', `M ${p(x0, y0)} C ${p(x0 + dx * .45, y0 - dy * .22)} ${p(x1 - dx * .03, y0 - dy * .1)} ${p(x1, y1)}`);
+    tip.setAttribute('d', `M ${p(x1 - 15, y1 - 15)} L ${p(x1, y1)} L ${p(x1 + 12, y1 - 18)}`);
+  };
+  draw();
+  new ResizeObserver(draw).observe(book);
+  document.fonts.ready.then(draw);
+})();
