@@ -62,7 +62,7 @@ p, li { text-wrap: pretty; }
 .note2 { left: calc(100% + .45em); bottom: 0; width: 3.2em; }
 .note3 { position: static; display: block; width: 100%; max-width: 22rem; margin-top: .6rem; }
 .note4 { left: calc(100% + .2em); top: .28em; width: 1.5em; }
-.note5 { display: none; left: calc(100% + .25em); top: .3em; width: 1.5em; stroke: var(--pen-dark); }
+.note5 { display: none; right: 50%; bottom: calc(100% + .6rem); width: min(16vw, 15rem); stroke: var(--pen-dark); }
 /* One sentence, one line, with air between */
 .line { display: block; }
 .line + .line { margin-top: .55em; }
@@ -218,6 +218,7 @@ p, li { text-wrap: pretty; }
 /* ---------- 9. Book ---------- */
 .book { margin-top: var(--space); background: var(--stone); color: var(--bg); padding: clamp(6rem, 12vw, 10rem) var(--edge); }
 .book__foot { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 2rem; justify-items: start; }
+.book__go { position: relative; justify-self: stretch; }
 .book__foot p { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 26em; }
 .book :focus-visible, .you__yes :focus-visible, .offer :focus-visible { outline-color: var(--bg); }
 .embed { margin-top: clamp(4rem, 7vw, 6rem); min-height: 34rem; }
