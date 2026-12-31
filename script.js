@@ -160,3 +160,22 @@ const INSTAGRAM_DM_URL = "https://ig.me/m/dragosmasculinity";
   addEventListener("resize", ask);
   ask();
 })();
+
+/* The 12 weeks: the big number is the week he has reached, and the weeks ahead stay grey */
+(() => {
+  const n = document.getElementById('walk-n');
+  if (!n || !document.documentElement.classList.contains('motion')) return;
+  const weeks = [...document.querySelectorAll('#walk li')];
+  let wait = false;
+  const count = () => {
+    wait = false;
+    const line = innerHeight * .55;
+    const at = Math.max(1, weeks.filter((w) => w.getBoundingClientRect().top < line).length);
+    if (n.textContent !== String(at)) n.textContent = at;
+    weeks.forEach((w, i) => w.classList.toggle('next', i >= at));
+  };
+  const ask = () => { if (!wait) { wait = true; requestAnimationFrame(count); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  count();
+})();

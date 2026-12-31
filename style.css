@@ -46,7 +46,7 @@ p, li { text-wrap: pretty; }
 #call-title { --t: min(13.5vw, 5.25rem); }
 #for-title { --t: min(20vw, 7.75rem); }
 #work-title { --t: min(9.5vw, 6.875rem); }
-#offer-title { --t: min(14vw, 7rem); }
+#offer-title { --t: min(11.5vw, 6rem); }
 #bone-title { --t: min(18vw, 6.5rem); }
 #faq-title { --t: min(12vw, 4.375rem); }
 #book-title { --t: min(12vw, 5.75rem); }
@@ -163,8 +163,8 @@ p, li { text-wrap: pretty; }
 .tally__n { font-weight: 900; font-stretch: 112%; letter-spacing: -.04em; line-height: .85; font-size: clamp(3rem, 5vw, 4.25rem); white-space: nowrap; }
 .tally__n span { display: inline-block; min-width: .72em; }
 #tally-t { font-weight: 780; font-stretch: 115%; letter-spacing: -.02em; font-size: 1.1875rem; line-height: 1.3; margin-bottom: 1rem; }
-.you__yes .btn, .book .btn { background: var(--bg); color: var(--text); }
-.you__yes .btn:hover, .book .btn:hover { background: #000; }
+.you__yes .btn, .book .btn, .offer .btn { background: var(--bg); color: var(--text); }
+.you__yes .btn:hover, .book .btn:hover, .offer .btn:hover { background: #000; }
 
 /* ---------- 6. What we work on ---------- */
 .areas { margin-top: clamp(4.5rem, 9vw, 7.5rem); display: grid; gap: 4rem; }
@@ -173,13 +173,28 @@ p, li { text-wrap: pretty; }
 .areas li li + li { margin-top: 1rem; }
 
 /* ---------- 7. Band-aid ---------- */
-.deep__text { margin-top: var(--mid); max-width: 35rem; }
+.deep__text { max-width: 35rem; }
 .deep__text p + p { margin-top: 1.4rem; }
 .deep__lead + div { margin-top: var(--mid); }
-.deep__list { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
-.deep__list p { margin-top: .6rem; color: var(--soft); max-width: 32rem; }
 .terms { margin-top: clamp(6rem, 11vw, 9rem); display: grid; gap: 3.5rem; }
 .terms p { margin-top: .75rem; max-width: 32rem; }
+/* ---------- The 12 weeks: the big number counts while he scrolls through them ---------- */
+.offer { margin-top: var(--space); background: var(--stone); color: var(--bg); padding: clamp(6rem, 11vw, 10rem) var(--edge); }
+.offer .label { color: var(--on-stone-soft); }
+.walk { margin-top: clamp(4.5rem, 9vw, 8rem); display: grid; grid-template-columns: 25vw minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.walk__n { position: sticky; top: 38svh; font-weight: 900; font-stretch: 112%; letter-spacing: -.07em; line-height: .8; font-size: 19vw; font-variant-numeric: lining-nums; }
+.walk__list li { font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.2; font-size: clamp(1.25rem, 2.2vw, 1.75rem); padding: clamp(1.375rem, 2.2vw, 1.75rem) 0; text-wrap: balance; transition: color .25s; }
+.walk__list li + li { border-top: 1px solid #b4b4b2; }
+.walk__i { display: block; margin-bottom: .5rem; font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
+.motion .walk__list li.next { color: #6a6a68; }
+.get { margin-top: clamp(5rem, 9vw, 7.5rem); }
+.get__t { font-weight: 850; font-stretch: 112%; letter-spacing: -.035em; line-height: 1; font-size: clamp(2rem, 3.6vw, 2.75rem); }
+.get__list { margin-top: clamp(2.25rem, 4vw, 3.25rem); display: grid; gap: 2.75rem; }
+.get__list p { margin-top: .6rem; color: var(--on-stone-soft); max-width: 32rem; }
+.price { margin-top: clamp(4.5rem, 8vw, 6.5rem); }
+.price__n { font-weight: 900; font-stretch: 112%; letter-spacing: -.045em; line-height: 1; font-size: clamp(2rem, 3.6vw, 2.75rem); white-space: nowrap; }
+.price__foot { margin-top: 1.25rem; display: grid; gap: 2rem; }
+.offer .terms { margin-top: clamp(4.5rem, 8vw, 6.5rem); }
 /* ---------- 8. Questions ---------- */
 .faq > div + div { margin-top: var(--mid); max-width: 46rem; }
 .faq details + details { border-top: 1px solid var(--line); }
@@ -194,7 +209,7 @@ p, li { text-wrap: pretty; }
 .book { margin-top: var(--space); background: var(--stone); color: var(--bg); padding: clamp(6rem, 12vw, 10rem) var(--edge); }
 .book__foot { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 2rem; justify-items: start; }
 .book__foot p { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 26em; }
-.book :focus-visible, .you__yes :focus-visible { outline-color: var(--bg); }
+.book :focus-visible, .you__yes :focus-visible, .offer :focus-visible { outline-color: var(--bg); }
 .embed { margin-top: clamp(4rem, 7vw, 6rem); min-height: 34rem; }
 
 /* ---------- Footer ---------- */
@@ -243,7 +258,8 @@ p, li { text-wrap: pretty; }
   .care { grid-column: 2; }
   .tally { grid-template-columns: auto 1fr; gap: 3rem; align-items: end; }
   .areas { grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
-  .terms { grid-template-columns: 1fr 1fr; gap: 4rem clamp(3rem, 7vw, 6rem); }
+  .terms, .get__list { grid-template-columns: 1fr 1fr; gap: 4rem clamp(3rem, 7vw, 6rem); }
+  .get__list { row-gap: 3rem; }
   .footer { grid-template-columns: 1fr auto; }
   .footer__small { grid-column: 1 / -1; }
 }
@@ -256,8 +272,11 @@ p, li { text-wrap: pretty; }
   .deep, .faq { display: grid; gap: clamp(3rem, 8vw, 7rem); }
   .deep { grid-template-columns: 1fr 1fr; } .faq { grid-template-columns: 5fr 7fr; }
   .deep__lead + div, .faq > div + div { margin-top: 0; }
+  .deep { align-items: end; }
   .turn { margin-left: 43%; }
-  .book__foot { grid-template-columns: 1fr auto; align-items: center; }
+  .book__foot, .price__foot { grid-template-columns: 1fr auto; align-items: center; }
+  .walk { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); }
+  .walk__n { top: calc(50svh - .4em); font-size: min(17vw, 13rem); }
   .note5 { display: block; }
   .start { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 7rem); align-items: start; }
   .start > div + div { padding-top: 3.25rem; }
