@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your questions before the call · Masculine Path</title>
+<meta name="description" content="Nine questions before our 90-minute call.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=a5">
+<style>
+  .wordmark a { text-decoration: none; }
+  .ask { padding: clamp(1.625rem, 3vw, 2.75rem) var(--edge) 0; }
+  .ask .t { --t: min(13vw, 7rem); margin-top: clamp(5rem, 12vw, 9rem); }
+  .ask__intro { margin-top: var(--mid); max-width: 34rem; display: grid; gap: .6rem; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.5; }
+  .form { margin-top: var(--mid); max-width: 46rem; }
+  .form label, .form legend { display: block; padding: 0; font-weight: 700; font-stretch: 110%; letter-spacing: -.015em; line-height: 1.35; font-size: 1.25rem; }
+  .q__hint { display: block; margin-top: .35rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; font-size: 1.0625rem; color: var(--soft); }
+  .form input[type="text"], .form input[type="email"], .form textarea { display: block; width: 100%; margin-top: 1rem; padding: .9rem 1.125rem; background: transparent; color: var(--text); border: 2px solid var(--soft); border-radius: 0; font: inherit; line-height: 1.6; appearance: none; }
+  .form textarea { min-height: 9rem; resize: vertical; field-sizing: content; }
+  .form input:focus, .form textarea:focus { outline: none; border-color: #fff; }
+  .form [aria-invalid="true"] { border-style: dashed; border-color: #fff; }
+  .you2 { display: grid; gap: 2rem; }
+  .qs { display: grid; gap: clamp(4rem, 7vw, 5.5rem); margin-top: clamp(4rem, 7vw, 5.5rem); }
+  .q .n { display: block; margin-bottom: 1.25rem; font-weight: 900; font-stretch: 112%; font-size: 2.25rem; line-height: .85; letter-spacing: -.04em; }
+  .form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .form legend { margin-bottom: 1rem; }
+  .form .opt { display: grid; grid-template-columns: 1.5rem 1fr; gap: 1.125rem; align-items: center; min-height: 3.75rem; padding: .9rem 0; font-weight: 400; font-stretch: 100%; letter-spacing: 0; font-size: 1.125rem; line-height: 1.45; cursor: pointer; }
+  .opt + .opt { border-top: 1px solid var(--line); }
+  .opt input { appearance: none; width: 1.5rem; height: 1.5rem; margin: 0; border: 2px solid var(--soft); border-radius: 0; cursor: pointer; }
+  .opt input:checked { background: var(--stone); border-color: var(--stone); box-shadow: inset 0 0 0 4px var(--bg); }
+  .opt:has(:checked) span { font-weight: 700; }
+  .form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form__end { margin-top: clamp(4rem, 7vw, 5.5rem); }
+  .form .btn { border: 0; border-radius: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+  .form .btn[disabled] { opacity: .6; cursor: default; }
+  .form__msg { font-weight: 650; } .form__msg:not(:empty) { margin-top: 1.1rem; }
+  .done { display: none; margin-top: var(--mid); max-width: 34rem; } .done:focus { outline: none; } .done p + p { margin-top: 1rem; }
+  .is-done .ask__intro, .is-done .form { display: none; } .is-done .done { display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the questions</a>
+<main class="ask" id="box">
+  <p class="wordmark"><a href="/">Masculine Path</a></p>
+  <h1 class="t"><span class="b">Before</span> <span class="a">we talk.</span></h1>
+  <div class="ask__intro">
+    <p>9 questions, about 15 minutes.</p>
+    <p>Write freely, there are no right or wrong answers.</p>
+    <p>Write as much as you can, and if you can’t answer one, that’s fine.</p>
+    <p>What you write stays between us.</p>
+  </div>
+
+  <form class="form" id="form" novalidate>
+    <div class="you2">
+      <div><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+      <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+    </div>
+    <div class="form__hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <ol class="qs">
+      <li class="q"><span class="n" aria-hidden="true">1</span><div>
+          <label for="problem">What is the one problem you want to talk about?</label>
+          <textarea id="problem" name="problem" rows="4" maxlength="6000" required></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">2</span><div>
+          <label for="last_time">Tell me about the last time it happened, from the beginning.<span class="q__hint" id="last_time-h">What did you feel, and what did you do?</span></label>
+          <textarea id="last_time" name="last_time" rows="4" maxlength="6000" aria-describedby="last_time-h"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">3</span><div>
+          <label for="afraid">What were you afraid would happen?</label>
+          <textarea id="afraid" name="afraid" rows="4" maxlength="6000"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">4</span><div>
+          <label for="since">When did you first notice that you are like this?<span class="q__hint" id="since-h">Has it always been there?</span></label>
+          <textarea id="since" name="since" rows="4" maxlength="6000" aria-describedby="since-h"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">5</span><fieldset>
+          <legend>Which of these sound like you?<span class="q__hint" id="sounds_like-h">Tap all that are true.</span></legend>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You say yes when you mean no"><span>You say yes when you mean no</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You change your plans so the other person is comfortable"><span>You change your plans so the other person is comfortable</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You avoid conflict, even when something matters to you"><span>You avoid conflict, even when something matters to you</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You let people step over your boundaries"><span>You let people step over your boundaries</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You explain yourself more than anyone asked for"><span>You explain yourself more than anyone asked for</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You can’t stand a silence and fill it"><span>You can’t stand a silence and fill it</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You let her (or others) decide, so you can’t be blamed if it goes wrong"><span>You let her (or others) decide, so you can’t be blamed if it goes wrong</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You send a second message when the first got no answer"><span>You send a second message when the first got no answer</span></label>
+          <label class="opt"><input type="checkbox" name="sounds_like" value="You overthink before you speak, and often don’t speak"><span>You overthink before you speak, and often don’t speak</span></label>
+        </fieldset></li>
+      <li class="q"><span class="n" aria-hidden="true">6</span><div>
+          <label for="tried">What have you already tried, read or watched to fix it?<span class="q__hint" id="tried-h">And what happened?</span></label>
+          <textarea id="tried" name="tried" rows="4" maxlength="6000" aria-describedby="tried-h"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">7</span><div>
+          <label for="nothing_changes">What happens if nothing changes?</label>
+          <textarea id="nothing_changes" name="nothing_changes" rows="4" maxlength="6000"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">8</span><div>
+          <label for="one_thing">If only one thing changes after this call, what must it be?<span class="q__hint" id="one_thing-h">And why that one?</span></label>
+          <textarea id="one_thing" name="one_thing" rows="4" maxlength="6000" aria-describedby="one_thing-h"></textarea>
+        </div></li>
+      <li class="q"><span class="n" aria-hidden="true">9</span><div>
+          <label for="going_on">Is there anything going on in your life right now that I should know before we talk?</label>
+          <textarea id="going_on" name="going_on" rows="4" maxlength="6000"></textarea>
+        </div></li>
+    </ol>
+    <div class="form__end">
+      <button class="btn" type="submit">Send my answers</button>
+      <p class="form__msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="note">What you write is saved only in this browser until you send it. <a href="/privacy">Privacy</a></p>
+      <p class="note">This is coaching, not therapy. If you might hurt yourself, don’t wait for a call with me: call your local emergency number now.</p>
+    </div>
+  </form>
+
+  <div class="done" id="done" tabindex="-1">
+    <p class="strong">I have your answers.</p>
+    <p>I read them before our call.</p>
+    <p>See you there.</p>
+    <p class="soft">Forgot something? Write me at <a href="mailto:dragoscoaching@gmail.com">dragoscoaching@gmail.com</a>.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <p class="wordmark">Masculine Path</p>
+  <p class="footer__links"><a href="https://www.instagram.com/dragosmasculinity/" rel="noopener">Instagram</a> <a href="mailto:dragoscoaching@gmail.com">dragoscoaching@gmail.com</a> <a href="/privacy">Privacy</a></p>
+  <p class="footer__small">Coaching and education, not medical or psychological treatment.<br>© 2026 Masculine Path</p>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'mp-questions', form = document.getElementById('form'), msg = document.getElementById('msg');
+  var btn = form.querySelector('button');
+  var texts = Array.from(form.querySelectorAll('input[type="text"]:not(#website), input[type="email"], textarea'));
+  var boxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+  var read = function () {
+    var d = { sounds_like: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }) };
+    texts.forEach(function (t) { d[t.name] = t.value; });
+    return d;
+  };
+  /* He may stop and come back: the draft stays in his browser and goes away when he sends it. */
+  try {
+    var old = JSON.parse(localStorage.getItem(KEY));
+    if (old) {
+      texts.forEach(function (t) { if (old[t.name]) t.value = old[t.name]; });
+      boxes.forEach(function (b) { b.checked = (old.sounds_like || []).indexOf(b.value) > -1; });
+    }
+  } catch (e) {}
+  form.addEventListener('input', function (e) {
+    e.target.removeAttribute('aria-invalid');
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e2) {}
+  });
+  var fail = function (text, field) {
+    msg.textContent = text;
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    if (!document.getElementById('name').value.trim()) return fail('Please enter your name.', document.getElementById('name'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim())) return fail('Please enter a valid email address.', form.email);
+    if (!form.problem.value.trim()) return fail('Please answer the first question.', form.problem);
+    btn.disabled = true;
+    var data = read(); data.website = form.website.value;
+    fetch('/api/questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.error || '');
+        try { localStorage.removeItem(KEY); } catch (e3) {}
+        document.getElementById('box').classList.add('is-done');
+        scrollTo(0, 0); document.getElementById('done').focus();
+      })
+      .catch(function (err) {
+        fail(err instanceof TypeError || !err.message ? 'Your answers were not sent. They are still here, so please try again.' : err.message);
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
